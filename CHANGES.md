@@ -2,6 +2,12 @@
 
 This is the changelog for the maven dependency versions check plugin. It follows [Keep a Changelog v1.0.0](http://keepachangelog.com/en/1.0.0/).
 
+## Unreleased
+
+### Fixed
+
+* Build dependency POMs without processing their build section. Previously the plugin resolved and loaded the build extensions that a dependency or its parent declared, for example `com.allogy.maven.wagon:maven-s3-wagon` from `org.flywaydb:flyway-parent`, which downloaded `log4j:log4j:1.2.17`. If such an extension could not be resolved, the plugin skipped that dependency's transitive dependencies with a "Could not read POM" warning.
+
 ## 4.0.1 - 2023-12-27
 
 ### Fixed
