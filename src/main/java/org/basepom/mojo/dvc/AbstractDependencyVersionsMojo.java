@@ -353,6 +353,9 @@ public abstract class AbstractDependencyVersionsMojo
     public ProjectBuildingRequest createProjectBuildingRequest() {
         DefaultProjectBuildingRequest buildingRequest = new DefaultProjectBuildingRequest(mavenSession.getProjectBuildingRequest());
         buildingRequest.setRemoteRepositories(project.getRemoteArtifactRepositories());
+        // Dependency POMs are only read for their dependencies. Do not process their build section; otherwise
+        // Maven resolves and loads every build extension declared by the dependency or its parents.
+        buildingRequest.setProcessPlugins(false);
         return buildingRequest;
     }
 
